@@ -1,0 +1,10 @@
+const seed=[
+{id:'1',provider:'Orbit',origin:'Ningbo, China',factory:'Zintai',internalPO:'1469-IM-001',po:'PO00435',invoice:'50000495216',etd:'2026-07-16',eta:'2026-08-11',details:'LCL · 10 pallets · contenedor 1x40',notes:'Referencia inspirada en la pizarra.',owner:'Compras',manualStatus:'auto'},
+{id:'2',provider:'Orbit',origin:'USA',factory:'USA',internalPO:'',po:'PO00434',invoice:'50000490945',etd:'2026-07-11',eta:'2026-08-10',details:'LCL · 4 pallets',notes:'',owner:'Bodega',manualStatus:'auto'},
+{id:'3',provider:'Rondaling Tech',origin:'Shenzhen, China',factory:'',internalPO:'477',po:'SR202605UK',invoice:'H220610B13',etd:'2026-06-26',eta:'2026-08-13',details:'LCL · 245 bultos',notes:'',owner:'Compras',manualStatus:'auto'},
+{id:'4',provider:'Chinadeip',origin:'Xiamen, China',factory:'',internalPO:'',po:'YP20',invoice:'SR20260518',etd:'2026-07-02',eta:'2026-08-17',details:'LCL · 158 bultos',notes:'',owner:'Compras',manualStatus:'auto'},
+{id:'5',provider:'WD Gales',origin:'Shantou, China',factory:'',internalPO:'',po:'PR260618',invoice:'PR260618',etd:'2026-07-05',eta:'2026-09-24',details:'LCL',notes:'',owner:'Compras',manualStatus:'auto'},
+{id:'6',provider:'Orbit',origin:'Keelung, Taiwán',factory:'',internalPO:'',po:'PO00437A',invoice:'50000984234',etd:'2026-06-28',eta:'2026-09-23',details:'LCL · 1 pallet',notes:'',owner:'Compras',manualStatus:'auto'},
+{id:'7',provider:'Green Lawn',origin:'Keelung, Taiwán',factory:'',internalPO:'',po:'SRB643000229',invoice:'',etd:'2026-07-03',eta:'2026-09-23',details:'LCL · 3 pallets',notes:'',owner:'Compras',manualStatus:'auto'},
+{id:'8',provider:'Huiya PUC',origin:'Ningbo, China',factory:'',internalPO:'',po:'20260902',invoice:'202609030',etd:'2026-07-20',eta:'2026-09-10',details:'20 CBM',notes:'',owner:'Compras',manualStatus:'auto'},
+{id:'9',provider:'Orbit',origin:'Keelung, Taiwán',factory:'Shin-Tai',internalPO:'',po:'PO00439',invoice:'50000470315',etd:'2026-06-22',eta:'2026-09-10',details:'LCL · 4 pallets',notes:'',owner:'Bodega',manualStatus:'auto'}];

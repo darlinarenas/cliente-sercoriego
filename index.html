@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Serco Riego · Control de Importaciones</title>
+
+<link href="assets/css/styles.css" rel="stylesheet"/></head>
+<body>
+<section class="login-screen" id="loginScreen">
+<div class="login-card">
+<div class="login-logo"><div class="logo-box">SR</div><div><h1>Serco Riego</h1><p style="margin:2px 0 0">Control de importaciones</p></div></div>
+<p>Acceso sencillo para consultar embarques, fechas de salida y llegada, alertas y proveedores.</p>
+<form id="loginForm" style="padding:0">
+<div class="field"><label>Usuario</label><input autocomplete="username" id="loginUser" placeholder="Usuario"/></div>
+<div class="field"><label>Contraseña</label><input autocomplete="current-password" id="loginPass" placeholder="Contraseña" type="password"/></div>
+<button class="login-btn" type="submit">Entrar</button>
+<div class="login-error" id="loginError"></div>
+</form>
+<div class="login-foot">Los datos de esta maqueta se guardan en este navegador. El acceso es local y está pensado como capa básica de seguridad para la demostración.</div>
+</div>
+</section>
+<div class="app-shell hidden" id="app">
+<aside class="sidebar">
+<div class="brand"><div class="logo-box">SR</div><div><strong>Serco Riego</strong><span>Importaciones</span></div></div>
+<nav>
+<button class="nav-btn active" data-view="dashboard">▦ <span>Resumen</span></button>
+<button class="nav-btn" data-view="shipments">▤ <span>Embarques</span></button>
+<button class="nav-btn" data-view="calendar">◫ <span>Calendario</span></button>
+<button class="nav-btn" data-view="alerts">◉ <span>Alertas</span><b id="alertBadge">0</b></button>
+<button class="nav-btn" data-view="suppliers">◎ <span>Proveedores</span></button>
+</nav>
+<div class="side-bottom"><p>BODEGA · COMPRAS · IMPORTACIONES</p><button class="side-action" id="notifyBtn">🔔 Activar notificaciones</button><button class="side-action" id="logoutBtn">↪ Cerrar sesión</button></div>
+</aside>
+<main>
+<header class="topbar"><div><div class="eyebrow">SERCO RIEGO · CONTROL OPERATIVO</div><h1 id="pageTitle">Resumen de importaciones</h1></div><div class="top-actions"><span class="edit-pill locked" id="editPill">🔒 Solo lectura</span><button class="ghost" id="editModeBtn">Activar edición</button><button class="ghost" id="pdfBtn">PDF</button><button class="ghost" id="excelBtn">Excel</button><button class="primary edit-only hidden" id="btnNew">+ Nuevo embarque</button></div></header>
+<section class="view active" id="view-dashboard">
+<div class="hero"><div><div class="company">SERCO RIEGO</div><h2>Todo lo que viene en camino, en una sola vista.</h2><p>Control de proveedor, origen, fábrica, OC interna, PO, invoice, ETD, ETA, pallets y bultos. El sistema calcula alertas según la fecha estimada de llegada.</p></div><div class="hero-actions"><button class="ghost" data-view-jump="shipments">Ver embarques</button><button class="primary edit-only hidden" id="heroNew">Registrar llegada</button></div></div>
+<div class="glossary">
+<div class="term" data-tip="Orden de Compra interna utilizada por la empresa para identificar la compra."><span>OC interna</span> · Orden interna</div>
+<div class="term" data-tip="Purchase Order: número de la orden de compra asociada al proveedor o fabricante."><span>PO</span> · Purchase Order</div>
+<div class="term" data-tip="Invoice: número del documento comercial o factura de la operación."><span>Invoice</span> · Documento</div>
+<div class="term" data-tip="Estimated Time of Departure: fecha estimada en que la carga sale del puerto o lugar de origen."><span>ETD</span> · Salida estimada</div>
+<div class="term" data-tip="Estimated Time of Arrival: fecha estimada en que la carga llega a destino."><span>ETA</span> · Llegada estimada</div>
+</div>
+<div class="stats-grid" id="statsGrid"></div>
+<div class="grid-2"><div class="panel"><div class="panel-head"><h3>Próximas llegadas</h3><button class="link" data-view-jump="calendar">Ver calendario →</button></div><div class="arrival-list" id="nextArrivals"></div></div><div class="panel"><div class="panel-head"><h3>Alertas activas</h3><button class="link" data-view-jump="alerts">Ver todas →</button></div><div class="alert-list" id="alertPreview"></div></div></div>
+<div class="panel"><div class="panel-head"><h3>Embarques recientes</h3><button class="link" data-view-jump="shipments">Abrir tablero →</button></div><div class="table-wrap"><table><thead><tr><th>Proveedor</th><th>Origen / fábrica</th><th>OC interna</th><th>PO / Invoice</th><th>ETD</th><th>ETA</th><th>Detalle</th><th>Estado</th></tr></thead><tbody id="recentTable"></tbody></table></div></div>
+</section>
+<section class="view" id="view-shipments">
+<div class="toolbar"><div class="search">⌕ <input id="searchInput" placeholder="Buscar proveedor, OC, PO, invoice, fábrica..."/></div><select id="statusFilter"><option value="all">Todos los estados</option><option value="transit">En tránsito</option><option value="soon">Próximo</option><option value="today">Llega hoy</option><option value="overdue">Atrasado por ETA</option><option value="advanced">Adelantado</option><option value="delayed">Atrasado manual</option><option value="arrived">Recibido</option><option value="cancelled">Cancelado</option><option value="noeta">Sin ETA</option></select><select id="originFilter"><option value="all">Todos los orígenes</option></select><button class="primary edit-only hidden" id="btnNew2">+ Nuevo</button></div>
+<div class="panel"><div class="panel-head"><div><h3>Listado de embarques</h3><div class="list-mode-note">Vista ejecutiva · abre cualquier ficha para ver el detalle completo</div></div><span class="hint" id="rowCount"></span></div><div class="shipment-cards" id="shipmentsCards"></div></div>
+</section>
+<section class="view" id="view-calendar"><div class="panel"><div class="panel-head"><h3>Calendario de ETA</h3><div class="month-nav"><button id="prevMonth">‹</button><strong id="monthLabel"></strong><button id="nextMonth">›</button></div></div><div class="calendar" id="calendarGrid"></div></div></section>
+<section class="view" id="view-alerts"><div class="stats-grid" id="alertStats"></div><div class="panel"><div class="panel-head"><h3>Alertas operativas</h3><span class="hint">Rojo = atraso · Naranja = próximo · Verde = recibido</span></div><div class="alert-list" id="alertsFull"></div></div></section>
+<section class="view" id="view-suppliers"><div class="supplier-toolbar"><div><h3 style="margin:0;color:var(--navy)">Catálogo de proveedores</h3><div class="hint">Los proveedores agregados aquí aparecerán automáticamente al crear un embarque.</div></div><button class="primary edit-only hidden" id="addSupplierBtn">+ Agregar proveedor</button></div><div class="supplier-grid" id="supplierGrid"></div></section>
+</main>
+</div>
+<div class="modal" id="shipmentModal"><div class="modal-card"><div class="modal-head"><h2 id="shipmentModalTitle">Nuevo embarque</h2><button class="icon-btn" data-close="shipmentModal">×</button></div><form id="shipmentForm"><input id="recordId" type="hidden"/><div class="form-grid">
+<div class="field"><label>Proveedor</label><select id="provider" required=""></select><div class="hint">Se alimenta desde el catálogo de proveedores.</div></div>
+<div class="field"><label>Origen</label><input id="origin" placeholder="Ej. Shenzhen, China"/></div>
+<div class="field"><label>Fábrica</label><input id="factory" placeholder="Fabricante"/></div><div class="field"><label>Responsable</label><input id="owner" placeholder="Compras / Bodega"/></div>
+<div class="field"><label>OC interna</label><input id="internalPO" placeholder="Orden de compra interna"/></div><div class="field"><label>PO</label><input id="po" placeholder="Purchase Order"/></div>
+<div class="field"><label>Invoice</label><input id="invoice" placeholder="Número de invoice"/></div><div class="field"><label>Estado</label><select id="manualStatus"><option value="auto">Automático según ETA</option><option value="transit">En tránsito</option><option value="advanced">Adelantado</option><option value="delayed">Atrasado</option><option value="arrived">Ya llegó / recibido</option><option value="cancelled">Cancelado</option></select></div>
+<div class="field"><label>ETD · salida estimada</label><input id="etd" type="date"/></div><div class="field"><label>ETA · llegada estimada</label><input id="eta" type="date"/></div>
+<div class="field span-2"><label>Detalles</label><textarea id="details" placeholder="Pallets, bultos, LCL, contenedor, CBM..." rows="2"></textarea></div><div class="field span-2"><label>Observaciones</label><textarea id="notes" rows="3"></textarea></div>
+</div><div class="form-actions"><button class="ghost" data-close="shipmentModal" type="button">Cancelar</button><button class="primary" type="submit">Guardar embarque</button></div></form></div></div>
+<div class="modal" id="detailModal"><div class="modal-card detail-card"><div class="detail-hero"><div class="modal-head-copy"><div class="eyebrow" style="color:#9dccff">FICHA DE EMBARQUE</div><h2 id="detailProvider">Proveedor</h2><p id="detailSubtitle">Información consolidada del embarque</p></div><button class="icon-btn detail-close" data-close="detailModal">×</button></div><div class="detail-body"><div class="detail-status-row"><div id="detailStatus"></div><div class="hint" id="detailTiming"></div></div><div class="detail-grid"><div class="detail-field"><label>Origen</label><div id="detailOrigin"></div></div><div class="detail-field"><label>Fábrica</label><div id="detailFactory"></div></div><div class="detail-field"><label>Responsable</label><div id="detailOwner"></div></div><div class="detail-field"><label>OC interna</label><div id="detailInternalPO"></div></div><div class="detail-field"><label>PO · Purchase Order</label><div id="detailPO"></div></div><div class="detail-field"><label>Invoice · factura proveedor</label><div id="detailInvoice"></div></div><div class="detail-field wide"><label>Detalles de carga</label><div id="detailDetails"></div></div><div class="detail-field full"><label>Observaciones</label><div id="detailNotes"></div></div></div><div class="timeline-box"><div class="timeline-row"><div class="timeline-node"><span>ETD · salida estimada</span><strong id="detailETD"></strong></div><div class="timeline-line"></div><div class="timeline-node"><span>ETA · llegada estimada</span><strong id="detailETA"></strong></div></div></div></div><div class="detail-actions"><span class="detail-readonly" id="detailReadonly">Vista de consulta</span><button class="ghost edit-only hidden" id="detailStatusBtn">Cambiar estado</button><button class="primary edit-only hidden" id="detailEditBtn">Editar embarque</button></div></div></div>
+<div class="modal" id="supplierModal"><div class="modal-card small"><div class="modal-head"><h2 id="supplierModalTitle">Agregar proveedor</h2><button class="icon-btn" data-close="supplierModal">×</button></div><form id="supplierForm"><input id="supplierId" type="hidden"/><div class="field"><label>Nombre del proveedor</label><input id="supplierName" placeholder="Ej. Orbit" required=""/></div><div class="field"><label>Origen habitual (opcional)</label><input id="supplierOrigin" placeholder="Ej. Ningbo, China"/></div><div class="field"><label>Fábrica habitual (opcional)</label><input id="supplierFactory"/></div><div class="form-actions"><button class="ghost" data-close="supplierModal" type="button">Cancelar</button><button class="primary" type="submit">Guardar proveedor</button></div></form></div></div>
+<div class="modal" id="unlockModal"><div class="modal-card small"><div class="modal-head"><h2>Activar modo edición</h2><button class="icon-btn" data-close="unlockModal">×</button></div><form id="unlockForm"><p class="hint">Para evitar cambios accidentales, confirma la contraseña antes de modificar o eliminar información.</p><div class="field"><label>Contraseña</label><input id="unlockPass" required="" type="password"/></div><div class="login-error" id="unlockError"></div><div class="form-actions"><button class="ghost" data-close="unlockModal" type="button">Cancelar</button><button class="primary" type="submit">Desbloquear</button></div></form></div></div>
+<div class="modal" id="statusModal"><div class="modal-card small"><div class="modal-head"><h2>Actualizar estado</h2><button class="icon-btn" data-close="statusModal">×</button></div><form id="statusForm"><input id="statusRecordId" type="hidden"/><div class="field"><label>Estado</label><select id="statusValue"><option value="auto">Automático según ETA</option><option value="transit">En tránsito</option><option value="advanced">Adelantado</option><option value="delayed">Atrasado</option><option value="arrived">Ya llegó / recibido</option><option value="cancelled">Cancelado</option></select></div><div class="field"><label>Nueva ETA (si cambió)</label><input id="statusEta" type="date"/></div><div class="field"><label>Observación</label><textarea id="statusNote" placeholder="Ej. naviera informó 5 días de atraso" rows="3"></textarea></div><div class="form-actions"><button class="ghost" data-close="statusModal" type="button">Cancelar</button><button class="primary" type="submit">Actualizar</button></div></form></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="assets/js/core/config.js"></script><script src="assets/js/data/seed.js"></script><script src="assets/js/core/storage.js"></script><script src="assets/js/core/utils.js"></script><script src="assets/js/core/state.js"></script><script src="assets/js/components/renderers.js"></script><script src="assets/js/modules/shipments.js"></script><script src="assets/js/modules/suppliers.js"></script><script src="assets/js/components/toast.js"></script><script src="assets/js/services/export.service.js"></script><script src="assets/js/services/notifications.service.js"></script><script src="assets/js/modules/auth.js"></script><script src="assets/js/app.js"></script></body></html>
